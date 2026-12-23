@@ -37,14 +37,18 @@
       allowedVersions: "!/-(amd64|arm64)$/",
     },
     {
-      matchPackageNames: ["siderolabs/talos", "ghcr.io/hoefling/kernel"],
+      matchPackageNames: [
+        "siderolabs/talos",
+        "ghcr.io/hoefling/kernel",
+        "ghcr.io/siderolabs/sbc-raspberrypi",
+      ],
       groupName: "talos + kernel",
     },
     {
       // Overlay lines track Talos minors: v0.2.x ↔ 1.14, v0.3.x ↔ 1.15.
       // The one manual coupling: raise this together with the Talos minor bump.
       matchPackageNames: ["ghcr.io/siderolabs/sbc-raspberrypi"],
-      allowedVersions: "<0.3.0",
+      allowedVersions: "<0.4.0",
       pinDigests: true,
     },
     {
