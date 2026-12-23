@@ -2,20 +2,19 @@
 # Renovate bumps these; a push to this file triggers a build.
 
 # renovate: datasource=github-releases depName=siderolabs/talos
-talos_version: v1.14.9
+talos_version: v1.15.0
 
 # Own kernel build. Pinned by digest on a floating tag so Renovate bumps the
 # digest whenever the pkgs workflow republishes `rp1pwm`.
 # renovate: datasource=docker depName=ghcr.io/hoefling/kernel versioning=semver
-kernel_image: ghcr.io/hoefling/kernel:v1.14.9-1@sha256:f500e9986fbc9abd4378b904360890ec0e04859795a1a5a2021f94f00a8e09be
+kernel_image: ghcr.io/hoefling/kernel:v1.15.0-2@sha256:1fb7879cbcd77d2a1e127c89d24b13280470dbc711d15fee8a8c8e3b364448b5
 
 # renovate: datasource=docker depName=ghcr.io/siderolabs/sbc-raspberrypi
-overlay_image: ghcr.io/siderolabs/sbc-raspberrypi:v0.2.2@sha256:af82d9f97241fb66c5b660b03e9154fd54ba4560b58ed3b53765bb930d564167
+overlay_image: ghcr.io/siderolabs/sbc-raspberrypi:v0.3.1@sha256:4960febe5556ab48a9d92c13834774956cc8afe4cd69483c004ad0c60f07f415
 
 extensions:
-  - ghcr.io/siderolabs/iscsi-tools:v0.2.0@sha256:584e1d106e424d3e17ddd43bddf892b386748f10d11a9fd024a358f0d42c0a2e
-  - ghcr.io/siderolabs/util-linux-tools:2.42.2@sha256:f93f23e96b28e00228cf9a006a15c1648bd5975be989adb1bee6c05c046001a1
-
+  - ghcr.io/siderolabs/iscsi-tools:v0.2.0@sha256:5c887effab3457700938b66b4de1ebd89f1c5025f20fd3a07b095d2994eec0fa
+  - ghcr.io/siderolabs/util-linux-tools:2.42.4@sha256:7ff6ddefecba73469302d1d0d4e5a5e8b727f81e68c4810334cd2872bf3d8540
 
 # Ship kernel modules — tag must equal talos_version exactly.
 kernel_extensions:
